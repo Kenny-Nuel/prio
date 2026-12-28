@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./assets/prio-logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>prio - Smart Todo List</title>
+  </head>
+  <body>
+    <!-- container to store the navigation sections -->
+    <div class="sidebar">
+      <div class="nav">
+        <div class="logo">
+          <img src="./assets/prio-logo.png" alt="prio logo" />
+          <h2>prio</h2>
+        </div>
+
+        <!-- div container to store each nav bar -->
+        <div class="nav-sections">
+          <h6>WORKSPACE</h6>
+          <div class="reminders links">
+            <img src="./assets/list-icon.png" alt="list icon" />
+            <p>Reminders</p>
+          </div>
+
+          <div class="completed links">
+            <img src="./assets/done-icon.png" alt="done icon" />
+            <p>Completed</p>
+          </div>
+
+          <div class="calendar links">
+            <div>
+              <img src="./assets/cal-icon.png" alt="cal icon" />
+              <p>Calendar</p>
+            </div>
+            <p class="counter">1</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prio-description">
+        <h5>PERSONAL PLANNER</h5>
+        <p>A little better every day</p>
+      </div>
+    </div>
+
+    <!--the main section for the to-do list -->
+    <div class="main-container">
+      <div class="nav-bar">
+        <h5>PERSONAL PLANNER / REMINDERS</h5>
+        <div class="date-container">
+          <img src="./assets/cal-icon2.svg" alt="cal icon" />
+          <p class="date">Thu, Dec 17, 2026</p>
+        </div>
+      </div>
+
+      <div class="add-reminder">
+        <div>
+          <h1>Reminders</h1>
+          <p>
+            <span class="open-reminders-count">4 </span>open reminders. One
+            thing at a time
+          </p>
+        </div>
+        <div class="add-reminder-button">
+          <button type="submit" class="add-button">
+            <img src="./assets/plus icon.png" />
+            <p>Add reminder</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="all-reminders-header">
+          <div>
+            <h5>ALL REMINDERS</h5>
+            <p><span class="active-count">4 </span>open</p>
+          </div>
+          <div>
+            <h6>FOCUS PANEL</h6>
+          </div>
+      </div>
+
+      <div class="all-reminders">
+        <div class="all-reminders-column1">
+          <div class="active-container">
+            <div class="active">
+              <input type="checkbox" class="chechbox"/>
+              <div class="reminder-description">
+                <p>Study for an exam</p>
+                <p>Today, 12:48 PM · in 3 hours</p>
+              </div>
+            </div>
+            <div>
+              <p class="category important">Study</p>
+            </div>
+          </div>
+
+          <div class="active-container">
+            <div class="active">
+              <input type="checkbox" class="chechbox"/>
+              <div class="reminder-description">
+                <p>Send project update</p>
+                <p>Today, 4:00pm</p>
+              </div>
+            </div>
+            <div>
+              <p class="category">Work</p>
+            </div>
+          </div>
+
+          <div class="active-container">
+            <div class="active">
+              <input type="checkbox" class="chechbox"/>
+              <div class="reminder-description">
+                <p>Pick up groceries</p>
+                <p>Today, 6:30pm</p>
+              </div>
+            </div>
+            <div>
+              <p class="category">Personal</p>
+            </div>
+          </div>
+
+          <div class="active-container">
+            <div class="active">
+              <input type="checkbox" class="chechbox"/>
+              <div class="reminder-description">
+                <p>Back up class notes</p>
+                <p>Tomorrow, 10:00am</p>
+              </div>
+            </div>
+            <div>
+              <p class="category">Study</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reminders-column2">
+          <div class="focus-panel">
+            <div class="psignal">
+              <div class="psignal-header">
+                <div class="psignal-icon">
+                  <img src="./assets/spark.png" />
+                  <p>PRIORITY SIGNAL</p>
+                </div>
+                <p class="psignal-score">92 / 100</p>
+              </div>
+              <h2>Mark As Important?</h2>
+              <p>
+                "Exam" + due in 3 hours. This might need your urgent attention
+              </p>
+              <div class="keywords">
+                <p>Exam</p>
+                <p>Due in 3hrs</p>
+              </div>
+              <div class="psignal-buttons">
+                <button>No</button>
+                <button>Yes</button>
+              </div>
+            </div>
+
+            <div class="score-container">
+              <div class="score-header">
+                <h6>TODAY'S SCORE</h6>
+                <img src="./assets/spark2.png" />
+              </div>
+              <p><span class="score">20</span>points</p>
+              <p>2 tasks completed · 10 pts per task</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <img src="./assets/spark2.png" />
+        <p>
+          Priority suggestions use keywords and due times. You decide what's
+          important
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
