@@ -19,12 +19,12 @@
         <!-- div container to store each nav bar -->
         <div class="nav-sections">
           <h6>WORKSPACE</h6>
-          <div class="reminders links">
+          <div class="reminders links active-link">
             <img src="./assets/list-icon.png" alt="list icon" />
             <p>Reminders</p>
           </div>
 
-          <div class="completed links">
+          <div class="completed links ">
             <img src="./assets/done-icon.png" alt="done icon" />
             <p>Completed</p>
           </div>
@@ -51,17 +51,14 @@
         <h5>PERSONAL PLANNER / REMINDERS</h5>
         <div class="date-container">
           <img src="./assets/cal-icon2.svg" alt="cal icon" />
-          <p class="date">Thu, Dec 17, 2026</p>
+          <p class="date"></p>
         </div>
       </div>
 
       <div class="add-reminder">
         <div>
           <h1>Reminders</h1>
-          <p>
-            <span class="open-reminders-count">4 </span>open reminders. One
-            thing at a time
-          </p>
+          <p class="open-reminders-count">4 open reminders. One thing at a time</p>
         </div>
         <div class="add-reminder-button">
           <button type="submit" class="add-button">
@@ -72,68 +69,17 @@
       </div>
 
       <div class="all-reminders-header">
-          <div>
-            <h5>ALL REMINDERS</h5>
-            <p><span class="active-count">4 </span>open</p>
-          </div>
-          <div>
-            <h6>FOCUS PANEL</h6>
-          </div>
+        <div>
+          <h5>ALL REMINDERS</h5>
+          <p class="active-count">4 open</p>
+        </div>
+        <div>
+          <h6>FOCUS PANEL</h6>
+        </div>
       </div>
 
       <div class="all-reminders">
         <div class="all-reminders-column1">
-          <div class="active-container">
-            <div class="active">
-              <input type="checkbox" class="chechbox"/>
-              <div class="reminder-description">
-                <p>Study for an exam</p>
-                <p>Today, 12:48 PM · in 3 hours</p>
-              </div>
-            </div>
-            <div>
-              <p class="category important">Study</p>
-            </div>
-          </div>
-
-          <div class="active-container">
-            <div class="active">
-              <input type="checkbox" class="chechbox"/>
-              <div class="reminder-description">
-                <p>Send project update</p>
-                <p>Today, 4:00pm</p>
-              </div>
-            </div>
-            <div>
-              <p class="category">Work</p>
-            </div>
-          </div>
-
-          <div class="active-container">
-            <div class="active">
-              <input type="checkbox" class="chechbox"/>
-              <div class="reminder-description">
-                <p>Pick up groceries</p>
-                <p>Today, 6:30pm</p>
-              </div>
-            </div>
-            <div>
-              <p class="category">Personal</p>
-            </div>
-          </div>
-
-          <div class="active-container">
-            <div class="active">
-              <input type="checkbox" class="chechbox"/>
-              <div class="reminder-description">
-                <p>Back up class notes</p>
-                <p>Tomorrow, 10:00am</p>
-              </div>
-            </div>
-            <div>
-              <p class="category">Study</p>
-            </div>
-          </div>
         </div>
 
         <div class="reminders-column2">
@@ -180,5 +126,7 @@
         </p>
       </div>
     </div>
+
+    <script src="app.js"></script>
   </body>
 </html>

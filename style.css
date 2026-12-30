@@ -20,12 +20,12 @@
   --date-bg: #edf0e7;
   --date-color: #18251c;
   --date-icon: #142d24;
-  --psignal-bg: #142D24;
-  --pscore: #203D32;
-  --psignal-color: #DCE9DF;
-  --keywords-color: #E5EFE7;
+  --psignal-bg: #142d24;
+  --pscore: #203d32;
+  --psignal-color: #dce9df;
+  --keywords-color: #e5efe7;
   --button-bg: #234135;
-  --important: #ECF6D9;
+  --important: #ecf6d9;
 }
 
 body {
@@ -55,6 +55,7 @@ body {
   display: flex;
   gap: 10px;
   align-items: center;
+  cursor: pointer;
 }
 
 .nav-sections h6 {
@@ -66,9 +67,10 @@ body {
   letter-spacing: 1px;
   height: 1em;
   width: 5.81em;
+  cursor: context-menu;
 }
 
-.nav-sections > :nth-child(2) {
+.active-link {
   background-color: var(--nav-sections-bg);
   color: var(--text-color);
   margin-top: 5px;
@@ -80,6 +82,7 @@ body {
   padding: 10px 11px;
   gap: 10px;
   border-radius: 10px;
+  font-weight: 360;
 }
 
 .links:hover {
@@ -101,6 +104,7 @@ body {
   background-color: var(--score-bg);
   padding: 2px 7px;
   border-radius: 99px;
+  font-weight: 700;
 }
 
 .prio-description {
@@ -179,6 +183,7 @@ body {
   border: none;
   border-radius: 12px;
   background-color: var(--date-icon);
+  cursor: pointer;
 }
 
 .add-button p {
@@ -188,8 +193,15 @@ body {
 /* all reminders section styles - reminders section */
 .all-reminders-header,
 .active-container,
-.active {
+.active,
+.all-reminders-column1 {
   display: flex;
+}
+
+.all-reminders-column1 {
+  flex-direction: column;
+  gap: 20px;
+  width: 635px;
 }
 
 .all-reminders {
@@ -207,7 +219,7 @@ body {
 }
 
 .all-reminders-header > :nth-child(1) {
-  width: 700px;
+  width: 635px;
   display: flex;
   justify-content: space-between;
 }
@@ -216,19 +228,87 @@ body {
   letter-spacing: 1px;
 }
 
-
 .active-container {
   justify-content: space-between;
   align-items: center;
-} 
-
+  border: 1px solid var(--border);
+  width: 635px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  position: relative;
+}
 
 .active {
-  gap: 12px;
-  width: 635px;
-  border: 1px solid var(--border);
+  position: relative;
+  align-items: center;
   border-radius: 12px;
-  margin-bottom: 20px; /* continue with building the input section*/
+  line-height: 1.5em;
+}
+
+.active [type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 27px;
+  height: 27px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.new-reminder {
+  width: 100%;
+  resize: none;
+  field-sizing: content;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+/* the custom box */
+.checkbox {
+  border: 1px solid var(--border);
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  position: relative;
+  margin-right: 12px;
+}
+
+/* the tick, hidden until checked */
+.checkbox::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 10px;
+  top: 6px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--date-icon);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* checked state */
+.active input:checked ~ .checkbox {
+  background-color: var(--important);
+  border-color: var(--date-icon);
+}
+
+.active input:checked ~ .checkbox::after {
+  display: block;
+}
+
+
+.active input:focus-visible ~ .checkbox {
+  outline: 2px solid var(--date-icon);
+  outline-offset: 2px;
+}
+
+.active {
+  align-items: center;
+  border-radius: 12px;
 }
 
 .reminder-description {
@@ -254,7 +334,7 @@ body {
 
 .category {
   color: var(--date-color);
-  background-color: var(--date-bg); 
+  background-color: var(--date-bg);
   padding: 4px 9px;
   font-size: 12px;
   font-weight: 500;
@@ -263,14 +343,15 @@ body {
 
 .important {
   color: var(--date-color);
-  background-color: var(--important); 
+  background-color: var(--important);
   padding: 4px 9px;
   border-radius: 99px;
 }
 
 /* focus panel styles */
 .psignal-header,
-.psignal-icon, .psignal {
+.psignal-icon,
+.psignal {
   display: flex;
 }
 
