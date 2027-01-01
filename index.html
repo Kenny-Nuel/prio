@@ -24,7 +24,7 @@
             <p>Reminders</p>
           </div>
 
-          <div class="completed links ">
+          <div class="completed links">
             <img src="./assets/done-icon.png" alt="done icon" />
             <p>Completed</p>
           </div>
@@ -58,7 +58,9 @@
       <div class="add-reminder">
         <div>
           <h1>Reminders</h1>
-          <p class="open-reminders-count">4 open reminders. One thing at a time</p>
+          <p class="open-reminders-count">
+            4 open reminders. One thing at a time
+          </p>
         </div>
         <div class="add-reminder-button">
           <button type="submit" class="add-button">
@@ -73,24 +75,45 @@
           <h5>ALL REMINDERS</h5>
           <p class="active-count">4 open</p>
         </div>
-        <div>
-          <h6>FOCUS PANEL</h6>
-        </div>
+        <h6>FOCUS PANEL</h6>
       </div>
-
+      
       <div class="all-reminders">
         <div class="all-reminders-column1">
+          <div class="added-reminders">
+            <div class="empty">
+              <img src="./assets/all-done.png" />
+              <p>You're all caught up</p>
+              <p>No active reminders. Add one</p>
+              <p>when something comes up</p>
+              <button class="add-button">
+                <img src="./assets/plus icon.png" />
+                <p>Add reminder</p>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="reminders-column2">
           <div class="focus-panel">
-            <div class="psignal">
-              <div class="psignal-header">
-                <div class="psignal-icon">
+            <div class="no-priority">
+              <div class="no-priority-icon">
+                <img src="./assets/spark.png" />
+                <p>PRIORITY SIGNAL</p>
+              </div>
+              <h3>Nothing Urgent Right Now</h3>
+              <p>
+                When a reminder has words like exam, deadline or submit, or is
+                due soon, it shows up here for you to decide.
+              </p>
+            </div>
+            <!-- <div class="priority">
+              <div class="priority-header">
+                <div class="priority-icon">
                   <img src="./assets/spark.png" />
                   <p>PRIORITY SIGNAL</p>
                 </div>
-                <p class="psignal-score">92 / 100</p>
+                <p class="priority-score">92 / 100</p>
               </div>
               <h2>Mark As Important?</h2>
               <p>
@@ -100,11 +123,11 @@
                 <p>Exam</p>
                 <p>Due in 3hrs</p>
               </div>
-              <div class="psignal-buttons">
+              <div class="priority-buttons">
                 <button>No</button>
                 <button>Yes</button>
               </div>
-            </div>
+            </div> -->
 
             <div class="score-container">
               <div class="score-header">

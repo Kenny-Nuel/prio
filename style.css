@@ -20,12 +20,14 @@
   --date-bg: #edf0e7;
   --date-color: #18251c;
   --date-icon: #142d24;
-  --psignal-bg: #142d24;
+  --priority-bg: #142d24;
   --pscore: #203d32;
-  --psignal-color: #dce9df;
+  --priority-color: #dce9df;
   --keywords-color: #e5efe7;
   --button-bg: #234135;
   --important: #ecf6d9;
+  --empty: #b9c7b4;
+  --page-bg: #f7f6ef;
 }
 
 body {
@@ -130,6 +132,7 @@ body {
 /* main container styles - header section */
 .main-container {
   width: 100vw;
+  height: 100vh;
   padding: 24px 31px;
 }
 
@@ -163,9 +166,13 @@ body {
 
 .add-reminder {
   display: flex;
-  margin-top: 20px;
+  margin: 20px 0;
   justify-content: space-between;
   align-items: flex-end;
+}
+
+.add-reminder > :nth-child(1) {
+  line-height: 45px;
 }
 
 .add-reminder h1 {
@@ -191,41 +198,77 @@ body {
 }
 
 /* all reminders section styles - reminders section */
-.all-reminders-header,
 .active-container,
 .active,
-.all-reminders-column1 {
+.all-reminders-column1,
+.added-reminders {
   display: flex;
-}
-
-.all-reminders-column1 {
-  flex-direction: column;
-  gap: 20px;
-  width: 635px;
-}
-
-.all-reminders {
-  display: flex;
-  gap: 30px;
 }
 
 .all-reminders-header {
-  padding-bottom: 8px;
+  display: grid;
+  grid-template-columns: 635px 290px;
+  align-items: baseline;
   color: var(--title);
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  margin-top: 20px;
+  gap: 20px;
 }
 
-.all-reminders-header > :nth-child(1) {
-  width: 635px;
+.all-reminders-header div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  width: 635px;
+  padding-bottom: 12px;
 }
 
 .all-reminders-header h5 {
   letter-spacing: 1px;
+  align-self: start;
+}
+
+.all-reminders {
+  display: grid;
+  grid-template-columns: 635px 290px;
+  gap: 20px;
+}
+
+.all-reminders-column1 {
+  gap: 20px; 
+  overflow-y: auto;
+  flex-direction: column;
+  height: 350px;
+}
+
+
+.added-reminders {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty {
+  border: 2px dashed var(--empty);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 256px;
+}
+
+.empty > img {
+  height: 46px;
+  width: 46px;
+} 
+
+.empty > :nth-child(2) {
+  color: var(--date-color);
+  font-weight: 700;
+}
+
+.empty > p {
+  color: var(--title);
+  font-size: 13px;
 }
 
 .active-container {
@@ -236,6 +279,7 @@ body {
   padding: 10px 12px;
   border-radius: 12px;
   position: relative;
+  width: 100%;
 }
 
 .active {
@@ -349,9 +393,9 @@ body {
 }
 
 /* focus panel styles */
-.psignal-header,
-.psignal-icon,
-.psignal {
+.priority-header,
+.priority-icon,
+.priority, .no-priority{
   display: flex;
 }
 
@@ -361,8 +405,40 @@ body {
   letter-spacing: 1px;
 }
 
-.psignal {
-  background-color: var(--psignal-bg);
+.no-priority {
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+  border-radius: 17px;
+  padding: 17px 10px 17px 17px;
+  border: 1px solid var(--border);
+  background-color: var(--priority-bg);
+}
+
+.no-priority > p {
+  width: 30ch;
+  font-size: 13px;
+}
+
+.no-priority-icon {
+  display: flex;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--score-bg);
+}
+
+.no-priority h3 {
+  color: var(--text-color);
+}
+
+.no-priority > p {
+  color: var(--text-color);
+  line-height: 20px;
+}
+
+.priority {
+  background-color: var(--priority-bg);
   padding: 17px 10px 17px 17px;
   border-radius: 17px;
   flex-direction: column;
@@ -370,7 +446,7 @@ body {
   justify-content: center;
 }
 
-.psignal-icon {
+.priority-icon {
   color: var(--score-bg);
   align-items: center;
   gap: 6px;
@@ -378,11 +454,11 @@ body {
   font-size: 13px;
 }
 
-.psignal-header {
+.priority-header {
   justify-content: space-between;
 }
 
-.psignal-score {
+.priority-score {
   background-color: var(--pscore);
   color: var(--score-bg);
   padding: 4px 9px;
@@ -402,7 +478,7 @@ body {
   border-radius: 99px;
 }
 
-.psignal-buttons {
+.priority-buttons {
   width: 100%;
   display: flex;
   gap: 8px;
@@ -410,7 +486,7 @@ body {
   flex: 1;
 }
 
-.psignal-buttons > :nth-child(1) {
+.priority-buttons > :nth-child(1) {
   background-color: var(--button-bg);
   border: none;
   height: 37px;
@@ -420,7 +496,7 @@ body {
   flex: 1;
 }
 
-.psignal-buttons > :nth-child(2) {
+.priority-buttons > :nth-child(2) {
   background-color: var(--score-bg);
   border: none;
   height: 37px;
@@ -430,16 +506,16 @@ body {
   flex: 1;
 }
 
-.psignal-buttons button:hover {
+.priority-buttons button:hover {
   cursor: pointer;
 }
 
-.psignal h2 {
+.priority h2 {
   color: var(--text-color);
 }
 
-.psignal > p {
-  color: var(--psignal-color);
+.priority > p {
+  color: var(--priority-color);
   width: 34ch;
 }
 
