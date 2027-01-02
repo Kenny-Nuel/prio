@@ -28,6 +28,7 @@
   --important: #ecf6d9;
   --empty: #b9c7b4;
   --page-bg: #f7f6ef;
+  --no-priority-text: #455349;
 }
 
 body {
@@ -216,8 +217,7 @@ body {
 .all-reminders-header div {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: 635px;
+  align-items: baseline;
   padding-bottom: 12px;
 }
 
@@ -282,6 +282,10 @@ body {
   width: 100%;
 }
 
+.black-border {
+  border: 1.4px solid black;
+}
+
 .active {
   position: relative;
   align-items: center;
@@ -312,6 +316,15 @@ body {
 
 /* the custom box */
 .checkbox {
+  border: 1px solid var(--border);
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  position: relative;
+  margin-right: 12px;
+}
+
+.new-reminder-checkbox {
   border: 1px solid var(--border);
   width: 27px;
   height: 27px;
@@ -412,7 +425,7 @@ body {
   border-radius: 17px;
   padding: 17px 10px 17px 17px;
   border: 1px solid var(--border);
-  background-color: var(--priority-bg);
+  background-color: var(--text-color);
 }
 
 .no-priority > p {
@@ -425,15 +438,15 @@ body {
   gap: 6px;
   font-weight: 700;
   font-size: 13px;
-  color: var(--score-bg);
+  color: var(--no-priority-text);
 }
 
 .no-priority h3 {
-  color: var(--text-color);
+  color: var(--nav-sections-bg);
 }
 
 .no-priority > p {
-  color: var(--text-color);
+  color: var(--no-priority-text);
   line-height: 20px;
 }
 
